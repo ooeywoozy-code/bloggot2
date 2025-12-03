@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>Comments</h1>
+    </div>
+</div>
+
+<!-- Admin Nav -->
+<div class="row mb-4">
+    <div class="col">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Dashboard</a>
+            <a href="{{ url_for('admin_users') }}" class="btn btn-outline-primary">Users</a>
+            <a href="{{ url_for('admin_posts') }}" class="btn btn-outline-primary">Posts</a>
+            <a href="{{ url_for('admin_comments') }}" class="btn btn-primary">Comments</a>
+            <a href="{{ url_for('admin_analytics') }}" class="btn btn-outline-primary">Analytics</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Comment</th>
+                        <th>Author</th>
+                        <th>Post</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comment in comments.items %}
+                        <tr>
+                            <td>{{ comment.id }}</td>
+                            <td>{{ comment.content[:100] }}{% if comment.content|length > 100 %}...{% endif %}</td>
+                            <td>
+                                <a href="{{ url_for('view_user', user_id=comment.author.id) }}">{{ comment.author.username }}</a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('view_post', post_id=comment.post.id) }}">
+                                    {{ comment.post.title[:30] }}{% if comment.post.title|length > 30 %}...{% endif %}
+                                </a>
+                            </td>
+                            <td>{{ comment.created_at.strftime('%b %d, %Y') }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('view_post', post_id=comment.post.id) }}" class="btn btn-outline-primary">View</a>
+                                    <form method="POST" action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}" onsubmit="return confirm('Delete this comment?');" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        {% if comments.pages > 1 %}
+            <nav>
+                <ul class="pagination">
+                    {% if comments.has_prev %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_comments', page=comments.prev_num) }}">Previous</a></li>
+                    {% endif %}
+                    {% for page_num in comments.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                        {% if page_num %}
+                            <li class="page-item {% if page_num == comments.page %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('admin_comments', page=page_num) }}">{{ page_num }}</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if comments.has_next %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_comments', page=comments.next_num) }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

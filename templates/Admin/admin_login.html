@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">Admin Access</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Restricted Area:</strong> Admin password required.
+                </div>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="admin_password" class="form-label">Admin Password</label>
+                        <input type="password" class="form-control" id="admin_password" name="admin_password" required autofocus>
+                        <div class="form-text">Enter the admin password to gain access.</div>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Grant Admin Access</button>
+                </form>
+                <hr>
+                <p class="text-center mb-0 text-muted">
+                    {% if not current_user.is_authenticated %}
+                        Not logged in? <a href="{{ url_for('login') }}">Login first</a>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

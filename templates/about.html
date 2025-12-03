@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Features Card -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="bi bi-stars"></i> Features</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-file-text"></i> Posts & Content</h5>
+                        <ul>
+                            <li>Create, edit, and delete blog posts</li>
+                            <li>Timestamp tracking (created & updated)</li>
+                        </ul>
+
+                        <h5><i class="bi bi-chat-dots"></i> Comments</h5>
+                        <ul>
+                            <li>Comment on posts and user profiles</li>
+                            <li>Delete your own comments</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5><i class="bi bi-person-circle"></i> User Profiles</h5>
+                        <ul>
+                            <li>Editable user bios</li>
+                            <li>Public profile pages</li>
+                            <li>Profile comment walls</li>
+                            <li>Post and comment statistics</li>
+                            <li>User directory</li>
+                        </ul>
+
+                        <h5><i class="bi bi-shield"></i> Admin Panel</h5>
+                        <ul>
+                            <li>User management and moderation</li>
+                            <li>Post and comment moderation</li>
+                            <li>Analytics and view tracking</li>
+                            <li>Admin role assignment</li>
+                        </ul>
+
+                        <h5><i class="bi bi-stars"></i> Visual Effects</h5>
+                        <ul>
+                            <li>Ligtning on click</li>
+                            <li>Rain background animation</li>
+                            <li>Admin glow</li>
+                            <li>Glitch title</li>
+                            <li>Toggle lightning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5><i class="bi bi-lock"></i> Security Features</h5>
+                        <ul>
+                            <li><strong>XSS Protection:</strong> User input is sanitized to prevent script injection attacks</li>
+                            <li><strong>Password Hashing:</strong> Secure password storage</li>
+                            <li><strong>Authentication:</strong> Flask-Login for session management</li>
+                            <li><strong>Admin Controls:</strong> Separate admin authentication layer</li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h2 class="mb-0"><i class="bi bi-people"></i> Credits</h2>
+            </div>
+            <div class="card-body">
+                <h4>Created By</h4>
+                <p class="lead mb-4"><strong>Lucius Xiong</strong></p>
+
+                <hr>
+
+                <h4>Special Thanks</h4>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5>Design & UI Components</h5>
+                        <ul>
+                            <li><strong>Dan Serio</strong> - Navigation bar design, https://codepen.io/radNoise/pen/bGazVgx</li>
+                            <li><strong>Aaron Iker</strong> - Heart switch, https://codepen.io/aaroniker/pen/PowbEKp</li>
+                            <li><strong>Diwsi</strong> - Lightning effect, https://github.com/diwsi/Javascript-Lightning-Effect</li>
+                            <li><strong>Aaron Rickle</strong> - Rain effect, https://codepen.io/arickle/pen/XKjMZY</li>
+                            <li><strong>Bootstrap</strong> - UI framework</li>
+                            <li><strong>Feather Icons</strong> - Icon system</li>
+                        </ul>   
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Inspiration and Resources</h5>
+                        <ul>
+                            <li><strong>Flask Community</strong> - Framework & documentation</li>
+                            <li><strong>MDN Web Docs</strong> - Web standards reference</li>
+                            <li><strong>Freefrontend.com</strong> - Reference & design </li>
+                            <li><strong>Stack Overflow Community</strong> - Problem solving</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h4>Open Source Libraries</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <ul>
+                            <li>Flask (BSD License)</li>
+                            <li>SQLAlchemy (MIT License)</li>
+                            <li>Werkzeug (BSD License)</li>
+                            <li>Bootstrap (MIT License)</li>
+                            <li>Jinja2 (BSD License)</li>
+                            <li>Feather Icons (MIT License)</li>
+                            <li>Python (PSF License)</li>
+                            <li>MarkupSafe (BSD License)</li>
+                            <li>itsdangerous (BSD License)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="mb-1"> Final Project for CWEB1116-03</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

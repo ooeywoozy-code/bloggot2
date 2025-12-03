@@ -1,0 +1,11 @@
+{% macro admin_username(user, show_link=True) %}
+    {% if show_link %}
+        <a href="{{ url_for('view_user', user_id=user.id) }}" class="{% if user.is_admin %}admin-username{% endif %}">
+            {{ user.username }}
+        </a>
+    {% else %}
+        <span class="{% if user.is_admin %}admin-username{% endif %}">
+            {{ user.username }}
+        </span>
+    {% endif %}
+{% endmacro %}

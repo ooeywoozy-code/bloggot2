@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block extra_css %}
+{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>Posts</h1>
+    </div>
+</div>
+
+<!-- Admin Nav -->
+<div class="row mb-4">
+    <div class="col">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Dashboard</a>
+            <a href="{{ url_for('admin_users') }}" class="btn btn-outline-primary">Users</a>
+            <a href="{{ url_for('admin_posts') }}" class="btn btn-primary">Posts</a>
+            <a href="{{ url_for('admin_comments') }}" class="btn btn-outline-primary">Comments</a>
+            <a href="{{ url_for('admin_analytics') }}" class="btn btn-outline-primary">Analytics</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Created</th>
+                        <th>Comment(s)</th>
+                        <th>Like(s)</th>
+                        <th>Dislike(s)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in posts.items %}
+                        <tr>
+                            <td>{{ post.id }}</td>
+                            <td>
+                                <a href="{{ url_for('view_post', post_id=post.id) }}">
+                                    {{ post.title[:50] }}{% if post.title|length > 50 %}...{% endif %}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('view_user', user_id=post.author.id) }}">{{ post.author.username }}</a>
+                            </td>
+                            <td>{{ post.created_at.strftime('%b %d, %Y') }}</td>
+                            <td>{{ post.comments|length }}</td>
+                            <td>{{ post.like_count() }}</td>
+                            <td>{{ post.dislike_count() }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('view_post', post_id=post.id) }}" class="btn btn-outline-primary">View</a>
+                                    <form method="POST" action="{{ url_for('admin_delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this post?');" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        {% if posts.pages > 1 %}
+            <nav>
+                <ul class="pagination">
+                    {% if posts.has_prev %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_posts', page=posts.prev_num) }}">Previous</a></li>
+                    {% endif %}
+                    {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                        {% if page_num %}
+                            <li class="page-item {% if page_num == posts.page %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('admin_posts', page=page_num) }}">{{ page_num }}</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if posts.has_next %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_posts', page=posts.next_num) }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block extra_css %}
+{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>Control the users</h1>
+    </div>
+</div>
+
+<!-- Admin Nav -->
+<div class="row mb-4">
+    <div class="col">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Dashboard</a>
+            <a href="{{ url_for('admin_users') }}" class="btn btn-primary">Users</a>
+            <a href="{{ url_for('admin_posts') }}" class="btn btn-outline-primary">Posts</a>
+            <a href="{{ url_for('admin_comments') }}" class="btn btn-outline-primary">Comments</a>
+            <a href="{{ url_for('admin_analytics') }}" class="btn btn-outline-primary">Analytics</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Posts</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users.items %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>
+                                <a href="{{ url_for('view_user', user_id=user.id) }}">{{ user.username }}</a>
+                            </td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% if user.is_admin %}
+                                    <span class="badge bg-danger">Admin</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">User</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ user.created_at.strftime('%b %d, %Y') }}</td>
+                            <td>{{ user.posts|length }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('view_user', user_id=user.id) }}" class="btn btn-outline-primary">View</a>
+                                    {% if user.id != current_user.id %}
+                                        <form method="POST" action="{{ url_for('admin_toggle_admin', user_id=user.id) }}" class="d-inline">
+                                            <button type="submit" class="btn btn-outline-warning" title="Toggle Admin">Toggle Admin</button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('admin_delete_user', user_id=user.id) }}" onsubmit="return confirm('Delete user {{ user.username }}? This will delete all their posts and comments.');" class="d-inline">
+                                            <button type="submit" class="btn btn-outline-danger">Delete</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        {% if users.pages > 1 %}
+            <nav>
+                <ul class="pagination">
+                    {% if users.has_prev %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_users', page=users.prev_num) }}">Previous</a></li>
+                    {% endif %}
+                    {% for page_num in users.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                        {% if page_num %}
+                            <li class="page-item {% if page_num == users.page %}active{% endif %}">
+                                <a class="page-link" href="{{ url_for('admin_users', page=page_num) }}">{{ page_num }}</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if users.has_next %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin_users', page=users.next_num) }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

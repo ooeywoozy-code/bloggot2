@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>Analytics</h1>
+    </div>
+</div>
+
+<!-- Admin Nav -->
+<div class="row mb-4">
+    <div class="col">
+        <div class="btn-group" role="group">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Dashboard</a>
+            <a href="{{ url_for('admin_users') }}" class="btn btn-outline-primary">Users</a>
+            <a href="{{ url_for('admin_posts') }}" class="btn btn-outline-primary">Posts</a>
+            <a href="{{ url_for('admin_comments') }}" class="btn btn-outline-primary">Comments</a>
+            <a href="{{ url_for('admin_analytics') }}" class="btn btn-primary">Analytics</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Overview</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Post Views:</strong> {{ total_views }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Most Viewed Posts</h3>
+            </div>
+            <div class="card-body">
+                {% if most_viewed_posts %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Post Title</th>
+                                    <th>Author</th>
+                                    <th>Views</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for post, view_count in most_viewed_posts %}
+                                    <tr>
+                                        <td>{{ post.title }}</td>
+                                        <td>{{ post.author.username }}</td>
+                                        <td>{{ view_count }}</td>
+                                        <td>
+                                            <a href="{{ url_for('view_post', post_id=post.id) }}" class="btn btn-sm btn-primary">View</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No post views yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Recent Views</h3>
+            </div>
+            <div class="card-body">
+                {% if recent_views %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Post</th>
+                                    <th>Viewer</th>
+                                    <th>IP Address</th>
+                                    <th>Viewed At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for view in recent_views %}
+                                    <tr>
+                                        <td>
+                                            <a href="{{ url_for('view_post', post_id=view.post_id) }}">
+                                                {{ view.post.title }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {% if view.user %}
+                                                <a href="{{ url_for('view_user', user_id=view.user_id) }}">
+                                                    {{ view.user.username }}
+                                                </a>
+                                            {% else %}
+                                                <span class="text-muted">No Namer</span>
+                                            {% endif %}
+                                        </td>
+                                        <td><small>{{ view.ip_address }}</small></td>
+                                        <td><small>{{ view.viewed_at.strftime('%Y-%m-%d %H:%M:%S') }}</small></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No recent views.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

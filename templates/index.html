@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "Admin/admin_colors.html" import admin_username %}
+
+{% block content %}
+<h1 class="mb-4">Latest Posts</h1>
+
+{% if posts.items %}
+    <div class="row">
+        {% for post in posts.items %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">
+                            <a href="{{ url_for('view_post', post_id=post.id) }}" class="text-decoration-none">
+                                {{ post.title }}
+                            </a>
+                        </h4>
+                        <p class="card-text text-muted">
+                            <small>
+                                {{ admin_username(post.author, show_link=False) }} | {{ post.created_at.strftime('%B %d, %Y') }}
+                            </small>
+                        </p>
+                        <p class="card-text">{{ post.content[:100] }}{% if post.content|length > 100 %}...{% endif %}</p>
+                        <a href="{{ url_for('view_post', post_id=post.id) }}" class="btn btn-primary btn-sm">Read More</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+
+    {% if posts.pages > 1 %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                {% if posts.has_prev %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=posts.prev_num) }}">Previous</a>
+                    </li>
+                {% endif %}
+
+                {% for page_num in posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                    {% if page_num %}
+                        <li class="page-item {% if page_num == posts.page %}active{% endif %}">
+                            <a class="page-link" href="{{ url_for('index', page=page_num) }}">{{ page_num }}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if posts.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('index', page=posts.next_num) }}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="alert alert-info">
+        No one cares about anything.
+    </div>
+{% endif %}
+{% endblock %}
+
